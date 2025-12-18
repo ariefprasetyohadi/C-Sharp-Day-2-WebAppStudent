@@ -1,0 +1,55 @@
+@model IEnumerable<WebAppStudentV1.Models.Student>
+
+@{
+    ViewData["Title"] = "Daftar Siswa";
+}
+
+<h2 class="mb-3">Daftar Siswa</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">
+        ➕ Tambah Siswa
+    </a>
+</p>
+
+<table class="table table-bordered table-striped table-hover align-middle">
+    <thead class="table-dark text-center">
+        <tr>
+            <th style="width: 60px;">ID</th>
+            <th>Nama</th>
+            <th>Email</th>
+            <th style="width: 80px;">Usia</th>
+            <th style="width: 300px;">Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td class="text-center">@item.Id</td>
+                <td>@item.Name</td>
+                <td class="email-col" title="@item.Email">@item.Email</td>
+                <td class="text-center">@item.Age</td>
+                <td class="text-center">
+                    <a asp-action="Edit"
+                       asp-route-id="@item.Id"
+                       class="btn btn-sm btn-warning me-1">
+                        ✏️ Edit
+                    </a>
+
+                    <a asp-action="Details"
+                       asp-route-id="@item.Id"
+                       class="btn btn-sm btn-info me-1 text-white">
+                        🔍 Detail
+                    </a>
+
+                    <a asp-action="Delete"
+                       asp-route-id="@item.Id"
+                       class="btn btn-sm btn-danger">
+                        🗑️ Hapus
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
